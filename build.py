@@ -9,7 +9,7 @@ nav: Nav label to mark as current (optional)
 -->
 Placeholders available inside pages:
   {{reviews_grid}}     all reviews as cards
-  {{reviews_marquee}}  all reviews as a scrolling ribbon
+  {{reviews_slider}}   rotating single-quote testimonial slider
   {{booking_btn}}      "Book online" button when BOOKING_URL is set
 Run: python3 build.py
 """
@@ -26,7 +26,7 @@ GA_ID = ""          # Google Analytics 4 measurement ID, e.g. "G-XXXXXXXXXX"
 BOOKING_URL = ""    # External booking site URL; adds "Book online" buttons when set
 # ---------------------------------------------------------------------------
 
-NAV = [("Home", "/"), ("Services", "/services"), ("Pricing", "/pricing"),
+NAV = [("Services", "/services"), ("Pricing", "/pricing"),
        ("Gallery", "/gallery"), ("Reviews", "/reviews"), ("FAQ", "/faq")]
 
 # Google reviews (text and attribution from the live tipandsipbarservices.com review widget)
@@ -67,27 +67,29 @@ def avatar(name, slug):
     return f'<span class="av av-txt" aria-hidden="true">{initials}</span>'
 
 
-def review_card(r, short=False):
+def review_entry(r):
     name, slug, kind, date, text = r
-    body = text
-    if short and len(text) > 230:
-        body = text[:text.rfind(" ", 0, 220)] + "…"
-    return (f'<figure class="rev"><div class="rev-stars" role="img" aria-label="5 out of 5 stars">{STAR * 5}</div>'
-            f'<blockquote>{esc(body)}</blockquote>'
-            f'<figcaption>{avatar(name, slug)}<span><b>{esc(name)}</b><small>{esc(kind)} · {date}</small></span>'
-            f'<span class="g-badge" title="Google review">G</span></figcaption></figure>')
+    return (f'<figure class="rv"><div class="rv-stars" role="img" aria-label="5 out of 5 stars">{STAR * 5}</div>'
+            f'<blockquote>{esc(text)}</blockquote>'
+            f'<figcaption>{avatar(name, slug)}<span><b>{esc(name)}</b><small>{esc(kind)} · {date}</small></span></figcaption></figure>')
 
 
 def reviews_grid():
-    return "\n".join(review_card(r) for r in REVIEWS)
+    return "\n".join(review_entry(r) for r in REVIEWS)
 
 
-def reviews_marquee():
-    half = len(REVIEWS) // 2
-    row1 = "".join(review_card(r, short=True) for r in REVIEWS[:half])
-    row2 = "".join(review_card(r, short=True) for r in REVIEWS[half:])
-    return (f'<div class="marquee"><div class="mq-track">{row1}{row1}</div></div>'
-            f'<div class="marquee rev-dir"><div class="mq-track">{row2}{row2}</div></div>')
+def reviews_slider():
+    picks = [r for r in REVIEWS if len(r[4]) < 420]
+    slides = "".join(
+        f'<figure class="ts-slide{" cur" if i == 0 else ""}" aria-hidden="{"false" if i == 0 else "true"}">'
+        f'<blockquote>{esc(r[4])}</blockquote>'
+        f'<figcaption>{avatar(r[0], r[1])}<span><b>{esc(r[0])}</b><small>{esc(r[2])} · {r[3]}</small></span></figcaption></figure>'
+        for i, r in enumerate(picks))
+    return (f'<div class="ts" data-count="{len(picks)}"><div class="ts-stage">{slides}</div>'
+            f'<div class="ts-nav"><button type="button" class="ts-prev" aria-label="Previous review"><span aria-hidden="true">←</span></button>'
+            f'<span class="ts-count"><b>01</b> / {len(picks):02d}</span>'
+            f'<button type="button" class="ts-next" aria-label="Next review"><span aria-hidden="true">→</span></button>'
+            f'<span class="ts-bar" aria-hidden="true"><i></i></span></div></div>')
 
 
 def ga_snippet():
@@ -135,7 +137,7 @@ def main():
                        if BOOKING_URL else "")
         schema = faq_schema(body) + (review_schema() if slug == "reviews" else "")
         body = (body.replace("{{reviews_grid}}", reviews_grid())
-                .replace("{{reviews_marquee}}", reviews_marquee())
+                .replace("{{reviews_slider}}", reviews_slider())
                 .replace("{{booking_btn}}", booking_btn))
         out = (layout.replace("{{title}}", meta["title"])
                .replace("{{desc}}", meta["desc"])
