@@ -59,6 +59,7 @@
       m: 'Pricing on request. Pairs beautifully with any bar or photo booth package.', n: '', p: [] }
   ];
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const SHOW = matchMedia('(max-width: 640px)').matches ? 4 : 6;
   const tabs = $('.svc-tabs'), panels = $('#panels');
   if (tabs && panels) {
     tabs.innerHTML = G.map((g, i) => `<button role="tab" id="tab-${g.id}" aria-controls="panel-${g.id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}"><img src="${g.img}" alt="" loading="lazy"><span><b>${g.l}</b><small>${g.from}</small></span></button>`).join('');
@@ -73,12 +74,19 @@
             <p class="meta">${esc(p[4])}</p>
             <a class="btn btn-solid" href="/book?service=${encodeURIComponent(g.l)}&package=${encodeURIComponent(p[0] + ': ' + p[1])}"><span>Reserve this package</span></a>
             <p class="inc-h">What’s included</p>
-            <ul>${p[5].map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+            <ul>${p[5].map((x, k) => `<li${k >= SHOW ? ' class="more"' : ''}>${esc(x)}</li>`).join('')}</ul>${p[5].length > SHOW ? `<button type="button" class="more-btn" aria-expanded="false"><span>Show all ${p[5].length} inclusions</span></button>` : ''}
           </article>`).join('')}</div>`
         : `<div class="solo"><ul><li>Guests leave heartfelt voice messages</li><li>A keepsake to replay for years</li><li>Pairs with any bar or photo booth package</li></ul><a class="btn btn-solid" href="/book?service=Audio%20guestbook"><span>Enquire</span></a></div>`}
         ${g.n ? `<p class="note">${esc(g.n)}</p>` : ''}
       </div>`).join('');
     const btns = $$('button', tabs), pans = $$('.panel', panels);
+    panels.addEventListener('click', e => {
+      const t = e.target.closest('.more-btn'); if (!t) return;
+      const card = t.closest('.card'), open = card.classList.toggle('open'), n = $$('li', card).length;
+      t.setAttribute('aria-expanded', open);
+      t.firstElementChild.textContent = open ? 'Show less' : `Show all ${n} inclusions`;
+      if (!open) card.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+    });
     const select = (i, push) => {
       btns.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
       pans.forEach((p, k) => p.hidden = k !== i);
