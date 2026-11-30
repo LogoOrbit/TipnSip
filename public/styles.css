@@ -559,5 +559,8 @@ legend{font-size:.85rem;color:var(--mute);font-weight:500;margin-bottom:.5rem}
 }
 .ftr-bottom{align-items:flex-end}
 .credit{margin-top:.35rem;font-size:.75rem!important;letter-spacing:.04em}
-.credit a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold2);padding-bottom:1px}
+.credit{display:flex;align-items:center;gap:.45rem}
+.credit a{display:inline-flex;align-items:center;gap:.4rem;color:var(--ink);font-weight:600;font-size:.82rem;text-decoration:none;transition:color .3s}
+.credit img{height:22px;width:auto;transition:transform .6s var(--ease)}
+.credit a:hover img{transform:rotate(-12deg) scale(1.08)}
 .credit a:hover{color:var(--gold)}
