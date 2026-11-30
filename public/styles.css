@@ -121,7 +121,7 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 
 /* ---------- Logo scroll story ---------- */
-.logo-scroll{position:relative;height:330vh;background:radial-gradient(ellipse at 50% 40%,#16284a 0%,#0a1428 60%,#060d1c 100%);color:#f4f1ea}
+.logo-scroll{position:relative;height:190vh;background:radial-gradient(ellipse at 50% 40%,#16284a 0%,#0a1428 60%,#060d1c 100%);color:#f4f1ea}
 .ls-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center;align-content:center;gap:2rem}
 .ls-logo{position:relative;width:min(86vw,820px,calc(66vh * 1.217));aspect-ratio:1322/1086}
 .ls-item,.ls-script,.ls-tag{position:absolute;will-change:transform,opacity}
@@ -544,7 +544,7 @@ legend{font-size:.85rem;color:var(--mute);font-weight:500;margin-bottom:.5rem}
   .book-art{display:none}
   .ml-name{font-size:1.2rem}
   .menu-list b{font-size:1.15rem}
-  .logo-scroll{height:280vh}
+  .logo-scroll{height:170vh}
   .ls-kicker{top:16vh}
 }
 @media (prefers-reduced-motion:reduce){
