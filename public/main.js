@@ -65,7 +65,7 @@
     tabs.innerHTML = G.map((g, i) => `<button role="tab" id="tab-${g.id}" aria-controls="panel-${g.id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}"><img src="${g.img}" alt="" loading="lazy"><span><b>${g.l}</b><small>${g.from}</small></span></button>`).join('');
     panels.innerHTML = G.map((g, i) => `
       <div class="panel" role="tabpanel" id="panel-${g.id}" aria-labelledby="tab-${g.id}"${i ? ' hidden' : ''}>
-        <div class="panel-head"><img src="${g.art}" alt="" aria-hidden="true"><div><h3>${g.t}</h3><p>${esc(g.d)}</p><p class="terms">${esc(g.m)}</p></div></div>
+        <div class="panel-head"><img src="${g.art}" alt="" aria-hidden="true"><div><h3>${g.t}</h3><p>${esc(g.d)}</p><p class="terms">${esc(g.m)}</p>${g.p.length > 1 ? `<p class="pkg-count">${g.p.length} packages to compare</p>` : ''}</div></div>
         ${g.p.length ? `<div class="cards">${g.p.map(p => `
           <article class="card${p[6] === 'Most popular' || (p[6] && g.p.length === 2) ? ' pop' : ''}">
             ${p[6] ? `<span class="tag">${p[6]}</span>` : ''}
