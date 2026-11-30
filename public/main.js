@@ -8,15 +8,15 @@
 
   const G = [
     { l: 'Trailer bar', c: '--amber', t: 'Vintage trailer bar',
-      d: 'Our vintage trailer, set up and run by two licensed bartenders.',
+      d: 'Our show-stopping vintage trailer brings charm, character and cocktails to any celebration, fully staffed by licensed bartenders.',
       m: 'Minimum 4 hours of service. Up to 125 guests included, then $2 per guest per service hour.',
       n: 'Host provides the alcohol. Add-ons and additional hours available on request.',
       p: [
         ['Package one', 'Pour service', '$1,250', '4 hr service minimum', ['2 hr setup & 1 hr breakdown', ...O, '2 licensed bartenders', T, '2 tap keg system', 'Bottled water', '9, 12 & 16 oz compostable drinkware', 'Ice for chilling & serving', 'Festive lighting', 'Décor']],
-        ['Package two', 'Beer, wine & signature cocktails', '$1,475', '4 hr service minimum', ['2 hr setup & 1 hr breakdown', ...O, '2 licensed bartenders', 'Bar supplies', 'Beer & wine pour service', '2 signature cocktails', 'Fresh squeezed juices for signature cocktails', 'Mixers for signature cocktails', '1 specialty mocktail (if desired)', '2 tap keg system', 'Bottled water', 'Fresh & dehydrated garnishes', '9, 12 & 16 oz compostable drinkware', 'Cocktail straws', 'Napkins', 'Ice for chilling & serving', 'Festive lighting', 'Décor']]
+        ['Package two', 'Beer, wine & signature cocktails', '$1,475', '4 hr service minimum', ['2 hr setup & 1 hr breakdown', ...O, '2 licensed bartenders', 'Bar supplies', 'Beer & wine pour service', '2 signature cocktails', 'Fresh squeezed juices for signature cocktails', 'Mixers for signature cocktails', '1 specialty mocktail (if desired)', '2 tap keg system', 'Bottled water', 'Fresh & dehydrated garnishes', '9, 12 & 16 oz compostable drinkware', 'Cocktail straws', 'Napkins', 'Ice for chilling & serving', 'Festive lighting', 'Décor'], 'Most popular']
       ] },
     { l: 'Stand-alone bar', c: '--wine', t: 'Stand-alone bar',
-      d: 'A black or white portable bar, staffed and set up by us. Works well indoors and at venues.',
+      d: 'Sleek, stylish and customizable bars designed to elevate your event space. A fully staffed bar, with setup and polish handled by us.',
       m: 'Saturday: 4 hr minimum. Sunday–Friday: 3 hr minimum. Up to 125 guests included, then $2 per guest per service hour.',
       n: 'Client provides all alcohol. Add-ons and additional hours available on request.',
       p: [
@@ -24,7 +24,7 @@
         ['Package two', 'Pour service + cocktails', '$900', 'Flat rate', ['Choice of black or white bar', 'Bar area setup & cleanup', ...O, '2 certified bartenders', 'Beer, wine & champagne service', '2 signature cocktails', 'Mixers & homemade syrups for signature cocktails', 'Fresh & dehydrated garnishes', 'Water dispenser', '9 & 16 oz compostable drinkware', 'Cocktail straws', 'Ice for chilling & serving', 'Custom menu', 'Décor']]
       ] },
     { l: 'Photo booth', c: '--pink', t: 'Luxury photo booth',
-      d: 'A touchscreen booth you can customize down to the start screen. Guests get photos by text or email right away.',
+      d: 'A modern booth with elegant backdrops and instant sharing, customizable down to the Tap to Start screen. Guests get photos by text or email, ready to share.',
       m: 'Add the photo booth to any bar package and take $10 off.',
       n: 'We have one booth, so reserve your date early. The host receives a link to the full gallery after the event.',
       p: [
@@ -33,8 +33,8 @@
         ['Platinum', 'Everything, every format', '$1,100', S, [...B, 'Backdrop & props', 'Custom Tap to Start screen', 'Custom photo template', 'Additional lighting', 'Digital photos, videos, GIFs & boomerangs', 'Pose tips & face effects', R]]
       ] },
     { l: 'Audio guestbook', c: '--lime', t: 'Audio guestbook',
-      d: 'Guests record voice messages for you to keep.',
-      m: '',
+      d: 'A unique way to capture heartfelt messages and voices you’ll cherish forever.',
+      m: 'Pricing on request. Pairs beautifully with any bar or photo booth package.',
       n: '', p: [] }
   ];
 
@@ -46,18 +46,18 @@
   tabs.innerHTML = G.map((g, i) => `<button role="tab" id="tab${i}" aria-controls="panel${i}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${g.l}</button>`).join('');
   panels.innerHTML = G.map((g, i) => `
     <div class="panel" role="tabpanel" id="panel${i}" aria-labelledby="tab${i}" style="--c:var(${g.c})"${i ? ' hidden' : ''}>
-      <div class="panel-head"><p>${esc(g.d)}</p>${g.m ? `<p class="terms">${esc(g.m)}</p>` : ''}</div>
+      <div class="panel-head"><h3>${g.t}</h3><div><p>${esc(g.d)}</p><p class="terms">${esc(g.m)}</p></div></div>
       ${g.p.length ? `<div class="cards">${g.p.map(p => `
         <article class="card${p[5] ? ' pop' : ''}">
           ${p[5] ? `<span class="tag">${p[5]}</span>` : ''}
           <small>${p[0]}</small><h4>${esc(p[1])}</h4>
-          <p class="price">${p[2]}</p>
+          <div class="price"><span>from</span><b>${p[2]}</b></div>
           <p class="meta">${esc(p[3])}</p>
           <ul>${p[4].map((x, k) => `<li${k >= SHOW ? ' class="more"' : ''}>${esc(x)}</li>`).join('')}</ul>
           ${p[4].length > SHOW ? `<button type="button" class="toggle" aria-expanded="false">Show all ${p[4].length} inclusions</button>` : ''}
-          <a class="btn${p[5] ? '' : ' btn-line'}" href="#contact" data-pick="${esc(g.l)}|${esc(p[0])}">Book this package</a>
+          <a class="btn${p[5] ? '' : ' btn-ghost'}" href="#contact" data-pick="${esc(g.l)}|${esc(p[0])}">Book this package</a>
         </article>`).join('')}</div>`
-      : `<div class="solo"><p>Pricing depends on your date and what you pair it with. Send us a message and we’ll quote you.</p><a class="btn" href="#contact" data-pick="Audio guestbook|">Ask about the audio guestbook</a></div>`}
+      : `<div class="solo"><ul><li>Guests leave heartfelt voice messages</li><li>A keepsake you’ll replay for years</li><li>Pairs perfectly with a bar or photo booth package</li></ul><a class="btn" href="#contact" data-pick="Audio guestbook|">Ask about availability</a></div>`}
       ${g.n ? `<p class="note">${esc(g.n)}</p>` : ''}
     </div>`).join('');
 
@@ -127,10 +127,25 @@
   nav.addEventListener('click', e => e.target.closest('a') && setNav(false));
   addEventListener('keydown', e => e.key === 'Escape' && setNav(false));
 
-  // Hide mobile CTA near top and at the form
-  const mcta = document.querySelector('.mcta'), contact = document.getElementById('contact');
-  const onScroll = () => { const r = contact.getBoundingClientRect(); mcta.classList.toggle('away', scrollY < 400 || (r.top < innerHeight && r.bottom > 0)); };
+  // Scroll: progress, header hide, mobile CTA
+  const bar = document.querySelector('.progress'), hdr = document.querySelector('.hdr'), mcta = document.querySelector('.mcta'), contact = document.getElementById('contact');
+  let ly = 0;
+  const onScroll = () => {
+    const y = scrollY, m = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${m > 0 ? y / m : 0})`;
+    if (!nav.classList.contains('open')) hdr.classList.toggle('hide', y > ly && y > 400);
+    const r = contact.getBoundingClientRect();
+    mcta.classList.toggle('away', y < 500 || (r.top < innerHeight && r.bottom > 0));
+    ly = y;
+  };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+  // Reveal
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+    document.querySelectorAll('.sec-head,.svc,.why-list li,.why-copy,.steps li,.rev,.faq,.soc a,.c-info,.form,.dry').forEach((el, i) => {
+      el.dataset.r = ''; el.style.transitionDelay = `${(i % 4) * 70}ms`; io.observe(el);
+    });
+  }
   document.getElementById('yr').textContent = new Date().getFullYear();
 })();
