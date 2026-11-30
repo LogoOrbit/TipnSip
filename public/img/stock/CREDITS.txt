@@ -1,0 +1,8 @@
+Stock photos from Pexels (https://www.pexels.com/license/ - free to use, attribution not required):
+pour.webp          https://www.pexels.com/photo/pouring-a-cocktail-into-glasses-17192065/
+toast.webp         https://www.pexels.com/photo/a-people-cheers-together-8485687/ (Engin Akyurt)
+champagne.webp     https://www.pexels.com/photo/newly-weds-drinking-champagne-636006/ (Rene Terp)
+bartools.webp      https://www.pexels.com/photo/stainless-steel-shaker-on-the-bar-counter-4485358/ (Antoni Shkraba)
+friends-toast.webp https://www.pexels.com/photo/people-making-a-toast-13722217/ (Taha Samet Arslan)
+margaritas.webp    https://www.pexels.com/photo/two-margarita-glasses-on-brown-wooden-surface-2260281/
+gin.webp           https://www.pexels.com/photo/photo-of-a-glass-of-cocktail-with-a-straw-3557746/ (Sebastian Coman)

@@ -9,3 +9,7 @@ Settings in build.py:
 - BOOKING_URL: external booking site (adds "Book online" button when set)
 
 Deployed on Vercel from the main branch (output directory: public).
+
+Images: public/img/photos = client photos, public/img/art = artwork cut from the logo,
+public/img/avatars = Google reviewer photos, public/img/stock = Pexels photos (see CREDITS.txt).
+Reviews live in build.py (REVIEWS).

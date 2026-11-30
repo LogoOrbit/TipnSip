@@ -6,7 +6,7 @@
 <title>Book Your Event | Free Mobile Bar Quote | Tip & Sip</title>
 <meta name="description" content="Check availability and get a free quote for a mobile bar, bartenders, photo booth or audio guestbook. Call or text (509) 393-4914.">
 <link rel="canonical" href="https://www.tipandsipbarservices.com/book">
-<script>try{var t=localStorage.getItem('theme');if(t==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <meta name="theme-color" content="#fbf9f4">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Book Your Event | Free Mobile Bar Quote | Tip & Sip">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://www.tipandsipbarservices.com/#business","name":"Tip & Sip Bar & Event Services","alternateName":"Tip & Sip Mobile Bar Co.","description":"Family-owned mobile bar and bartending service with a vintage horse trailer bar, two portable bars, a photo booth and an audio guestbook for weddings, corporate events and private parties in North Central Washington.","url":"https://www.tipandsipbarservices.com/","telephone":"+1-509-393-4914","email":"Tipandsipbarservices@outlook.com","image":"https://www.tipandsipbarservices.com/img/photos/trailer.webp","logo":"https://www.tipandsipbarservices.com/img/logo-square.jpg","priceRange":"$$","founder":{"@type":"Person","name":"Trina Knighten"},"address":{"@type":"PostalAddress","addressLocality":"East Wenatchee","addressRegion":"WA","addressCountry":"US"},"areaServed":"North Central Washington","sameAs":["https://www.instagram.com/tipandsip_bar","https://www.facebook.com/tipandsipmobilebarco/","https://www.tiktok.com/@tipandsipbar"]}
@@ -26,7 +26,7 @@
 
 
 </head>
-<body>
+<body class="pg-book">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="hdr">
@@ -37,15 +37,16 @@
     </a>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="/">Home</a>
-<a href="/services">Services</a>
-<a href="/pricing">Pricing</a>
-<a href="/gallery">Gallery</a>
-<a href="/reviews">Reviews</a>
-<a href="/faq">FAQ</a>
-      <a href="/book" class="btn btn-sm">Book now</a>
+      <a href="/services">Services</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/gallery">Gallery</a>
+      <a href="/reviews">Reviews</a>
+      <a href="/faq">FAQ</a>
+      <a href="tel:+15093934914" class="nav-phone">(509) 393-4914</a>
+      <a href="/book" class="btn btn-sm">Book your date</a>
     </nav>
     <div class="hdr-tools">
-      <button type="button" class="theme" aria-label="Switch to dark mode" title="Toggle dark mode">
+      <button type="button" class="theme" aria-label="Switch to dark mode" title="Light / dark mode">
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
@@ -55,10 +56,10 @@
 </header>
 
 <main id="main">
-<section class="page-hero">
+<section class="page-hero photo" style="--photo:url(/img/stock/champagne.webp)">
   <div class="wrap">
     <p class="eyebrow">Book your event</p>
-    <h1>Let’s make it <span class="script">memorable.</span></h1>
+    <h1>Let’s make it memorable</h1>
     <p class="lead">Send us your event details for availability and a custom quote. Prefer to talk? Call or text, we respond quickly.</p>
   </div>
 </section>
@@ -66,9 +67,10 @@
 <section id="contact" class="sec">
   <div class="wrap contact">
     <div class="c-info">
+      <img class="book-art" src="/img/art/margarita.webp" alt="" aria-hidden="true">
       <div class="c-quick">
-        <a class="btn" href="sms:+15093934914">Text us</a>
-        <a class="btn btn-ghost" href="tel:+15093934914">Call (509) 393-4914</a>
+        <a class="btn" href="sms:+15093934914">Text us <i aria-hidden="true">→</i></a>
+        <a class="btn btn-line" href="tel:+15093934914">Call (509) 393-4914</a>
         
       </div>
       <dl>
@@ -110,7 +112,7 @@
       </fieldset>
       <label>Tell us about your event<textarea name="msg" rows="4" placeholder="Package you’re considering, drink ideas, colors, timeline…"></textarea></label>
       <p class="err" role="alert" hidden></p>
-      <button class="btn btn-full" type="submit">Request my free quote</button>
+      <button class="btn btn-full" type="submit">Request my free quote <i aria-hidden="true">→</i></button>
       <p class="hint">Opens your email app with everything filled in. Just hit send.</p>
     </form>
   </div>
@@ -119,30 +121,38 @@
 </main>
 
 <footer class="ftr">
-  <div class="wrap ftr-in">
-    <div>
-      <img class="ftr-logo logo-light" src="/img/wordmark-navy.png" alt="Tip &amp; Sip" width="680" height="182" loading="lazy">
-      <img class="ftr-logo logo-dark" src="/img/wordmark-white.png" alt="" width="680" height="182" loading="lazy">
-      <p>Family-owned mobile bar and bartenders in East Wenatchee, serving North Central Washington. Horse trailer bar, portable bars, photo booth and audio guestbook rentals.</p>
+  <div class="wrap">
+    <div class="ftr-art" aria-hidden="true">
+      <img src="/img/art/wine.webp" alt="" loading="lazy"><img src="/img/art/beer.webp" alt="" loading="lazy"><img src="/img/art/margarita.webp" alt="" loading="lazy"><img class="art-booth" src="/img/art/booth-navy.webp" alt="" loading="lazy">
     </div>
-    <div>
-      <h4>Explore</h4>
-      <ul><li><a href="/services">Services</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/gallery">Gallery</a></li><li><a href="/reviews">Reviews</a></li><li><a href="/faq">FAQ</a></li><li><a href="/book">Book now</a></li></ul>
+    <div class="ftr-in">
+      <div>
+        <img class="ftr-logo logo-light" src="/img/wordmark-navy.png" alt="Tip &amp; Sip" width="680" height="182" loading="lazy">
+        <img class="ftr-logo logo-dark" src="/img/wordmark-white.png" alt="" width="680" height="182" loading="lazy">
+        <p>Family-owned mobile bar and bartenders in East Wenatchee, serving North Central Washington. Horse trailer bar, portable bars, photo booth and audio guestbook rentals.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul><li><a href="/services">Services</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/gallery">Gallery</a></li><li><a href="/reviews">Reviews</a></li><li><a href="/faq">FAQ</a></li><li><a href="/book">Book your date</a></li></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+15093934914">(509) 393-4914</a> · <a href="sms:+15093934914">Text us</a></li>
+          <li><a href="mailto:Tipandsipbarservices@outlook.com">Tipandsipbarservices@outlook.com</a></li>
+          <li>East Wenatchee, WA</li>
+          <li><a href="https://www.instagram.com/tipandsip_bar" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/tipandsipmobilebarco/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.tiktok.com/@tipandsipbar" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <h4>Contact</h4>
-      <ul>
-        <li><a href="tel:+15093934914">(509) 393-4914</a> · <a href="sms:+15093934914">Text us</a></li>
-        <li><a href="mailto:Tipandsipbarservices@outlook.com">Tipandsipbarservices@outlook.com</a></li>
-        <li>East Wenatchee, WA</li>
-        <li><a href="https://www.instagram.com/tipandsip_bar" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/tipandsipmobilebarco/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.tiktok.com/@tipandsipbar" target="_blank" rel="noopener">TikTok</a></li>
-      </ul>
-    </div>
+    <div class="ftr-bottom"><p>© <span id="yr">2026</span> Tip &amp; Sip Bar &amp; Event Services. All rights reserved.</p><p>Service for guests 21 and over. Please drink responsibly.</p></div>
   </div>
-  <div class="wrap ftr-bottom"><p>© <span id="yr">2026</span> Tip &amp; Sip Bar &amp; Event Services. All rights reserved.</p><p>Service for guests 21 and over. Please drink responsibly.</p></div>
 </footer>
 
-<a class="mcta" href="/book">Check availability</a>
+<nav class="mbar" aria-label="Quick contact">
+  <a href="sms:+15093934914"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>Text us</a>
+  <a href="/book" class="mbar-main">Book your date</a>
+</nav>
 
 <script src="/main.js" defer></script>
 </body>
