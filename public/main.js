@@ -258,9 +258,9 @@
         byParent.get(par).push(el);
       } else io.observe(el);
     });
-    mark('.label, .sec-note, .ft-copy>p, .ft-list, .st-stats, .menu-sub, .menu-list, .menu-board>.btn, .ch-copy>p, .spec, .ch-copy .cta-row, .steps, .hb-grid, .svc-tabs, .included ul, .bundle p, .bundle .cta-row, .ts, .rating, .faq, .faq-intro>p, .filters, .c-info dl, .form, .social-row, .ftr-art, .ftr-cta .cta-row');
-    mark('.si-list li, .rv, .card', '', true);
-    mark('.ch-media, .ft-a, .ft-b, .jr figure, .gallery .gi, .c-img', 'img', true);
+    mark('.label, .sec-note, .ft-copy>p, .ft-list, .st-sign, .menu-sub, .menu-list, .menu-board>.btn, .ch-copy>p, .spec, .ch-copy .cta-row, .steps, .hb-grid, .svc-tabs, .included ul, .bundle p, .bundle .cta-row, .ts, .rating, .faq, .faq-intro>p, .filters, .c-info dl, .form, .social-row, .ftr-art, .ftr-cta .cta-row');
+    mark('.si-list li, .rv, .card, .tile', '', true);
+    mark('.ch-media, .ft-a, .ft-b, .jr figure, .gallery .gi, .c-img, .st-img', 'img', true);
   } else $$('[data-split]').forEach(el => el.classList.add('in'));
 
   /* ---------- Services index: floating preview follows the cursor ---------- */

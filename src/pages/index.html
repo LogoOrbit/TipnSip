@@ -48,30 +48,27 @@ nav: Home
 
 <section class="sec statement">
   <div class="wrap st-in">
-    <p class="label"><span>01</span>The house</p>
-    <p class="st-text" data-words>We are a family-owned mobile bar from East Wenatchee. We bring the bar, the bartenders and every small detail, so you can stay where you belong: with your guests.</p>
-    <dl class="st-stats">
-      <div><dt>5.0</dt><dd>Google rating</dd></div>
-      <div><dt>04</dt><dd>Seasons of celebrations</dd></div>
-      <div><dt>02</dt><dd>Certified bartenders per bar</dd></div>
-      <div><dt>3 hr</dt><dd>Travel radius</dd></div>
-    </dl>
+    <div>
+      <p class="label"><span>01</span>The house</p>
+      <p class="st-text" data-words>A family-owned mobile bar from East Wenatchee. We bring the bar, the bartenders and every detail, so you can stay with your guests.</p>
+      <p class="st-sign">Trina &amp; family · <a class="tlink" href="/reviews">5.0 on Google</a></p>
+    </div>
+    <figure class="st-img"><img src="/img/photos/g04.webp" alt="Fresh signature cocktails and the drink menu at the bar" loading="lazy"></figure>
   </div>
 </section>
 
 <section class="sec services-index">
   <div class="wrap">
-    <div class="sec-top">
-      <p class="label"><span>02</span>What we bring</p>
-      <h2 data-split>Four ways to celebrate</h2>
+    <div class="sec-top split">
+      <div><p class="label"><span>02</span>What we bring</p><h2 data-split>Four ways to celebrate</h2></div>
+      <a class="tlink" href="/services">Explore services</a>
     </div>
-    <ul class="si-list">
-      <li><a href="/services#trailer" data-img="/img/photos/trailer.webp"><span class="si-n">01</span><span class="si-name">The horse trailer bar</span><span class="si-desc">A vintage horse trailer, dressed to match your day.</span><span class="si-price">From $1,250</span><img class="si-thumb" src="/img/photos/trailer.webp" alt="" loading="lazy"></a></li>
-      <li><a href="/services#standalone" data-img="/img/photos/standalone.webp"><span class="si-n">02</span><span class="si-name">Portable bars</span><span class="si-desc">Black or white, fully staffed, at home in any venue.</span><span class="si-price">From $110 / hr</span><img class="si-thumb" src="/img/photos/standalone.webp" alt="" loading="lazy"></a></li>
-      <li><a href="/services#booth" data-img="/img/photos/booth.webp"><span class="si-n">03</span><span class="si-name">The photo booth</span><span class="si-desc">Backdrops, props, boomerangs and instant sharing.</span><span class="si-price">From $500</span><img class="si-thumb" src="/img/photos/booth.webp" alt="" loading="lazy"></a></li>
-      <li><a href="/services#guestbook" data-img="/img/photos/guestbook.webp"><span class="si-n">04</span><span class="si-name">Audio guestbook</span><span class="si-desc">Voices and well-wishes, kept for years.</span><span class="si-price">On request</span><img class="si-thumb" src="/img/photos/guestbook.webp" alt="" loading="lazy"></a></li>
-    </ul>
-    <div class="si-preview" aria-hidden="true"><img alt=""></div>
+    <div class="tiles">
+      <a class="tile" href="/services#trailer"><img src="/img/photos/trailer.webp" alt="Vintage horse trailer bar with flowers" loading="lazy"><span class="tile-n">01</span><span class="tile-t"><b>Horse trailer bar</b><small>From $1,250</small></span></a>
+      <a class="tile" href="/services#standalone"><img src="/img/photos/standalone.webp" alt="White portable bar with flowers" loading="lazy"><span class="tile-n">02</span><span class="tile-t"><b>Portable bars</b><small>From $110 / hr</small></span></a>
+      <a class="tile" href="/services#booth"><img src="/img/photos/booth.webp" alt="Photo booth with a boho backdrop" loading="lazy"><span class="tile-n">03</span><span class="tile-t"><b>Photo booth</b><small>From $500</small></span></a>
+      <a class="tile" href="/services#guestbook"><img src="/img/photos/guestbook.webp" alt="White vintage phone audio guestbook with flowers" loading="lazy"><span class="tile-n">04</span><span class="tile-t"><b>Audio guestbook</b><small>On request</small></span></a>
+    </div>
   </div>
 </section>
 
@@ -121,13 +118,12 @@ nav: Home
 
 <section class="sec testimonials">
   <div class="wrap">
-    <div class="sec-top center">
-      <p class="label"><span>05</span>In their words</p>
-      <p class="ts-rating"><span class="stars-txt">★★★★★</span> 5.0 across every Google review</p>
+    <div class="sec-top split">
+      <div><p class="label"><span>05</span>In their words</p><h2 data-split>Loved by couples &amp; hosts</h2></div>
+      <a class="tlink" href="/reviews">Read every review</a>
     </div>
-    {{reviews_slider}}
-    <p class="center"><a class="tlink" href="/reviews">Read every review</a></p>
   </div>
+  {{reviews_marquee}}
 </section>
 
 <section class="sec journal">

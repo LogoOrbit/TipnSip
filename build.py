@@ -78,6 +78,23 @@ def reviews_grid():
     return "\n".join(review_entry(r) for r in REVIEWS)
 
 
+def review_card(r):
+    name, slug, kind, date, text = r
+    body = text if len(text) <= 230 else text[:text.rfind(" ", 0, 220)] + "…"
+    return (f'<figure class="rc"><div class="rv-stars" role="img" aria-label="5 out of 5 stars">{STAR * 5}</div>'
+            f'<blockquote>{esc(body)}</blockquote>'
+            f'<figcaption>{avatar(name, slug)}<span><b>{esc(name)}</b><small>{esc(kind)} · {date}</small></span>'
+            f'<span class="g-badge" title="Google review">G</span></figcaption></figure>')
+
+
+def reviews_marquee():
+    half = len(REVIEWS) // 2
+    row1 = "".join(review_card(r) for r in REVIEWS[:half])
+    row2 = "".join(review_card(r) for r in REVIEWS[half:])
+    return (f'<div class="marquee"><div class="mq-track">{row1}{row1}</div></div>'
+            f'<div class="marquee rev-dir"><div class="mq-track">{row2}{row2}</div></div>')
+
+
 def reviews_slider():
     picks = [r for r in REVIEWS if len(r[4]) < 420]
     slides = "".join(
@@ -138,6 +155,7 @@ def main():
         schema = faq_schema(body) + (review_schema() if slug == "reviews" else "")
         body = (body.replace("{{reviews_grid}}", reviews_grid())
                 .replace("{{reviews_slider}}", reviews_slider())
+                .replace("{{reviews_marquee}}", reviews_marquee())
                 .replace("{{booking_btn}}", booking_btn))
         out = (layout.replace("{{title}}", meta["title"])
                .replace("{{desc}}", meta["desc"])
