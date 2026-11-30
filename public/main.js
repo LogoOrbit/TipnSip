@@ -114,6 +114,16 @@
     s.innerHTML = `Your email app should open with your details filled in. If it didn’t, email us at <a href="mailto:${EMAIL}">${EMAIL}</a>.`;
   });
 
+  // Gallery lightbox
+  const lb = document.querySelector('.lb');
+  if (lb && lb.showModal) {
+    const lbImg = lb.querySelector('img');
+    document.querySelectorAll('.gi').forEach(b => b.addEventListener('click', () => {
+      lbImg.src = b.dataset.full; lbImg.alt = b.querySelector('img').alt; lb.showModal();
+    }));
+    lb.addEventListener('click', e => { if (e.target !== lbImg) lb.close(); });
+  }
+
   // Copy email
   document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied!'; } catch { b.textContent = 'Press Ctrl+C'; }
@@ -143,7 +153,7 @@
   // Reveal
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-    document.querySelectorAll('.sec-head,.svc,.why-list li,.why-copy,.steps li,.rev,.faq,.soc a,.c-info,.form,.dry').forEach((el, i) => {
+    document.querySelectorAll('.sec-head,.svc,.why-list li,.why-copy,.steps li,.rev,.faq,.gi,.soc a,.c-info,.form,.dry').forEach((el, i) => {
       el.dataset.r = ''; el.style.transitionDelay = `${(i % 4) * 70}ms`; io.observe(el);
     });
   }
