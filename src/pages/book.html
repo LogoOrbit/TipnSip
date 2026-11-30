@@ -1,0 +1,65 @@
+<!--
+title: Book Your Event | Free Mobile Bar Quote | Tip & Sip
+desc: Check availability and get a free quote for a mobile bar, bartenders, photo booth or audio guestbook. Call or text (509) 393-4914.
+nav: Book
+-->
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Book your event</p>
+    <h1>Let’s make it <span class="script">memorable.</span></h1>
+    <p class="lead">Send us your event details for availability and a custom quote. Prefer to talk? Call or text, we respond quickly.</p>
+  </div>
+</section>
+
+<section id="contact" class="sec">
+  <div class="wrap contact">
+    <div class="c-info">
+      <div class="c-quick">
+        <a class="btn" href="sms:+15093934914">Text us</a>
+        <a class="btn btn-ghost" href="tel:+15093934914">Call (509) 393-4914</a>
+        {{booking_btn}}
+      </div>
+      <dl>
+        <div><dt>Phone &amp; text</dt><dd><a href="tel:+15093934914">(509) 393-4914</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:Tipandsipbarservices@outlook.com">Tipandsipbarservices@outlook.com</a> <button type="button" class="copy" data-copy="Tipandsipbarservices@outlook.com">Copy</button></dd></div>
+        <div><dt>Based in</dt><dd>East Wenatchee, Washington</dd></div>
+        <div><dt>Service area</dt><dd>All of North Central Washington, up to 3 hours away</dd></div>
+      </dl>
+      <ol class="mini-steps">
+        <li>Send your details</li>
+        <li>Get your quote</li>
+        <li>Sign &amp; pay a 50% deposit to hold your date</li>
+      </ol>
+    </div>
+    <form class="form" id="quote" novalidate>
+      <div class="row2">
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <div class="row2">
+        <label><span>Phone <small>(optional)</small></span><input name="phone" type="tel" autocomplete="tel"></label>
+        <label>Event date<input name="date" type="date" required></label>
+      </div>
+      <div class="row2">
+        <label>Event type
+          <select name="type"><option>Wedding</option><option>Corporate event</option><option>Birthday</option><option>Private celebration</option><option>Other</option></select>
+        </label>
+        <label>Number of guests<input name="guests" type="number" min="1" inputmode="numeric"></label>
+      </div>
+      <label>Venue / city<input name="venue" placeholder="e.g. Wenatchee, Leavenworth, Chelan"></label>
+      <fieldset>
+        <legend>I’m interested in</legend>
+        <div class="chips">
+          <label><input type="checkbox" name="svc" value="Horse trailer bar"><span>Horse trailer bar</span></label>
+          <label><input type="checkbox" name="svc" value="Portable bar"><span>Portable bar</span></label>
+          <label><input type="checkbox" name="svc" value="Photo booth"><span>Photo booth</span></label>
+          <label><input type="checkbox" name="svc" value="Audio guestbook"><span>Audio guestbook</span></label>
+        </div>
+      </fieldset>
+      <label>Tell us about your event<textarea name="msg" rows="4" placeholder="Package you’re considering, drink ideas, colors, timeline…"></textarea></label>
+      <p class="err" role="alert" hidden></p>
+      <button class="btn btn-full" type="submit">Request my free quote</button>
+      <p class="hint">Opens your email app with everything filled in. Just hit send.</p>
+    </form>
+  </div>
+</section>

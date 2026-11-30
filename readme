@@ -1,1 +1,11 @@
+Tip & Sip Bar & Event Services website
 
+Edit pages in src/pages/*.html and shared header/footer in src/layout.html,
+then run `python3 build.py` to regenerate public/*.html. Styles: public/styles.css,
+scripts and package/pricing data: public/main.js.
+
+Settings in build.py:
+- GA_ID: Google Analytics 4 measurement ID (adds tracking when set)
+- BOOKING_URL: external booking site (adds "Book online" button when set)
+
+Deployed on Vercel from the main branch (output directory: public).
