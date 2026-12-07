@@ -1,0 +1,4 @@
+cpanel/app/config.php
+cpanel/data/*.db*
+cpanel/uploads/20*
+dist/

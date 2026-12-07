@@ -1,0 +1,598 @@
+{
+ "business": {
+  "name": "Tip & Sip Bar & Event Services",
+  "phone": "+15093934914",
+  "phoneDisplay": "(509) 393-4914",
+  "email": "Tipandsipbarservices@outlook.com",
+  "city": "East Wenatchee, Washington",
+  "area": "North Central Washington, up to three hours away",
+  "instagram": "https://www.instagram.com/tipandsip_bar",
+  "facebook": "https://www.facebook.com/tipandsipmobilebarco/",
+  "tiktok": "https://www.tiktok.com/@tipandsipbar",
+  "footerText": "A family-owned mobile bar from East Wenatchee, serving weddings and celebrations across North Central Washington."
+ },
+ "theme": {
+  "paper": "#f5f1e8",
+  "ink": "#121b2d",
+  "accent": "#94763f",
+  "night": "#0d1525",
+  "headingFont": "Cormorant Garamond",
+  "bodyFont": "Jost"
+ },
+ "logo": {
+  "light": "/img/logo-light-sm.png",
+  "dark": "/img/logo-dark-sm.png",
+  "footer": "/img/logo-dark.webp"
+ },
+ "booking": {
+  "buttonText": "Reserve your date",
+  "headerButtonText": "Reserve",
+  "url": ""
+ },
+ "promo": {
+  "enabled": false,
+  "text": "Now booking summer weekends",
+  "linkText": "Check your date",
+  "linkUrl": "/book",
+  "start": "",
+  "end": ""
+ },
+ "sections": {
+  "logoAnimation": true,
+  "statement": true,
+  "services": true,
+  "menu": true,
+  "details": true,
+  "reviews": true,
+  "gallery": true,
+  "team": true,
+  "journal": true,
+  "footerCta": true
+ },
+ "home": {
+  "eyebrow": "Mobile bar & event services · East Wenatchee, WA",
+  "headline": "Raise a glass to *unforgettable* celebrations.",
+  "lead": "A vintage horse trailer bar, two portable bars, certified bartenders, a photo booth and an audio guestbook. Family-owned, and heading into our fourth season of weddings and celebrations.",
+  "heroImage": "/img/photos/trailer.webp",
+  "heroInset": "/img/photos/g06.webp",
+  "statement": "A family-owned mobile bar from East Wenatchee. We bring the bar, the bartenders and every detail, so you can stay with your guests.",
+  "statementImage": "/img/photos/g04.webp",
+  "detailsTitle": "Family-owned, and quick to reply.",
+  "detailsText": "Trina and family run every event personally. When you reach out, you hear back quickly, from the people who will be behind your bar.",
+  "footerLabel": "Now booking the season ahead",
+  "footerTitle": "Let’s raise a glass."
+ },
+ "nav": [
+  {
+   "label": "Services",
+   "url": "/services",
+   "show": true
+  },
+  {
+   "label": "Pricing",
+   "url": "/pricing",
+   "show": true
+  },
+  {
+   "label": "Gallery",
+   "url": "/gallery",
+   "show": true
+  },
+  {
+   "label": "Reviews",
+   "url": "/reviews",
+   "show": true
+  },
+  {
+   "label": "Journal",
+   "url": "/journal",
+   "show": false
+  },
+  {
+   "label": "FAQ",
+   "url": "/faq",
+   "show": true
+  }
+ ],
+ "services": [
+  {
+   "id": "trailer",
+   "show": true,
+   "name": "Horse trailer bar",
+   "tabName": "Horse trailer bar",
+   "title": "Vintage horse trailer bar",
+   "from": "From $1,250",
+   "image": "/img/photos/trailer.webp",
+   "imageAlt": "Vintage horse trailer bar with flowers",
+   "art": "/img/art/beer.webp",
+   "description": "Our show-stopping vintage horse trailer brings charm, character and cocktails to any celebration, fully staffed by licensed bartenders.",
+   "terms": "Minimum 4 hours of service. Up to 125 guests included, then $2 per guest per service hour.",
+   "note": "Host provides the alcohol. Add-ons and additional hours available on request.",
+   "specs": [
+    {
+     "label": "Bartenders",
+     "value": "Two, licensed"
+    },
+    {
+     "label": "On tap",
+     "value": "2-tap keg system"
+    },
+    {
+     "label": "Guests",
+     "value": "125 included"
+    },
+    {
+     "label": "Service",
+     "value": "4 hour minimum"
+    }
+   ],
+   "packages": [
+    {
+     "label": "Package one",
+     "title": "Beer, wine & champagne",
+     "price": "$1,250",
+     "per": "",
+     "meta": "4 hr service minimum",
+     "items": [
+      "2 hr setup & 1 hr breakdown",
+      "Menu guidance & alcohol ordering guide",
+      "General & liquor liability insurance",
+      "2 licensed bartenders",
+      "Beer, wine & champagne pour service",
+      "2 tap keg system",
+      "Bottled water",
+      "9, 12 & 16 oz compostable drinkware",
+      "Ice for chilling & serving",
+      "Festive lighting",
+      "Décor"
+     ],
+     "tag": ""
+    },
+    {
+     "label": "Package two",
+     "title": "Beer, wine & signature cocktails",
+     "price": "$1,475",
+     "per": "",
+     "meta": "4 hr service minimum",
+     "items": [
+      "2 hr setup & 1 hr breakdown",
+      "Menu guidance & alcohol ordering guide",
+      "General & liquor liability insurance",
+      "2 licensed bartenders",
+      "Bar supplies",
+      "Beer & wine pour service",
+      "2 signature cocktails",
+      "Fresh squeezed juices",
+      "Mixers for signature cocktails",
+      "1 specialty mocktail (if desired)",
+      "2 tap keg system",
+      "Bottled water",
+      "Fresh & dehydrated garnishes",
+      "9, 12 & 16 oz compostable drinkware",
+      "Cocktail straws",
+      "Napkins",
+      "Ice for chilling & serving",
+      "Festive lighting",
+      "Décor"
+     ],
+     "tag": "Full cocktail bar"
+    }
+   ]
+  },
+  {
+   "id": "standalone",
+   "show": true,
+   "name": "Portable bars",
+   "tabName": "Portable bar",
+   "title": "Portable bars",
+   "from": "From $110/hr",
+   "image": "/img/photos/standalone.webp",
+   "imageAlt": "White portable bar with flowers",
+   "art": "/img/art/wine.webp",
+   "description": "Sleek, customizable bars in black or white, designed to elevate your event space. Fully staffed, with setup and polish handled by us.",
+   "terms": "Saturday: 4 hr minimum. Sunday–Friday: 3 hr minimum. Up to 125 guests included, then $2 per guest per service hour.",
+   "note": "Client provides all alcohol. Add-ons and additional hours available on request.",
+   "specs": [
+    {
+     "label": "Finish",
+     "value": "Black or white"
+    },
+    {
+     "label": "Bartenders",
+     "value": "One or two, certified"
+    },
+    {
+     "label": "Included",
+     "value": "Setup & cleanup"
+    },
+    {
+     "label": "Menu",
+     "value": "Custom, with décor"
+    }
+   ],
+   "packages": [
+    {
+     "label": "Package one",
+     "title": "Beer, wine & champagne",
+     "price": "$110",
+     "per": "/hr",
+     "meta": "Hourly, with service minimums",
+     "items": [
+      "Choice of black or white bar",
+      "Bar area setup & cleanup",
+      "Menu guidance & alcohol ordering guide",
+      "General & liquor liability insurance",
+      "1 or 2 certified bartenders",
+      "Beer, wine & champagne pour service",
+      "Water dispenser",
+      "Custom menu",
+      "Décor"
+     ],
+     "tag": ""
+    },
+    {
+     "label": "Package two",
+     "title": "Pour service + signature cocktails",
+     "price": "$900",
+     "per": "",
+     "meta": "Flat rate",
+     "items": [
+      "Choice of black or white bar",
+      "Bar area setup & cleanup",
+      "Menu guidance & alcohol ordering guide",
+      "General & liquor liability insurance",
+      "2 certified bartenders",
+      "Beer, wine & champagne service",
+      "2 signature cocktails",
+      "Mixers & homemade syrups",
+      "Fresh & dehydrated garnishes",
+      "Water dispenser",
+      "9 & 16 oz compostable drinkware",
+      "Cocktail straws",
+      "Ice for chilling & serving",
+      "Custom menu",
+      "Décor"
+     ],
+     "tag": "Full cocktail bar"
+    }
+   ]
+  },
+  {
+   "id": "booth",
+   "show": true,
+   "name": "Photo booth",
+   "tabName": "Photo booth",
+   "title": "Luxury photo booth",
+   "from": "From $500",
+   "image": "/img/photos/booth.webp",
+   "imageAlt": "Photo booth with a boho backdrop",
+   "art": "/img/art/booth-navy.webp",
+   "description": "A modern booth with elegant backdrops and instant sharing, customizable down to the Tap to Start screen. Guests get photos by text or email, ready to share.",
+   "terms": "Add the photo booth to any bar package and take $10 off.",
+   "note": "We have one booth, so reserve your date early. The host receives a link to the full gallery after the event.",
+   "specs": [
+    {
+     "label": "Formats",
+     "value": "Photos, boomerangs, GIFs, video"
+    },
+    {
+     "label": "Styling",
+     "value": "Backdrop, props, template"
+    },
+    {
+     "label": "Sharing",
+     "value": "Instant, to any phone"
+    },
+    {
+     "label": "Bundle",
+     "value": "$10 off with a bar"
+    }
+   ],
+   "packages": [
+    {
+     "label": "Silver",
+     "title": "Simple & digital",
+     "price": "$500",
+     "per": "",
+     "meta": "2 hour max rental",
+     "items": [
+      "Photo booth",
+      "Set up & tear down",
+      "Black backdrop curtain",
+      "Digital photos",
+      "Photos sent by email & text"
+     ],
+     "tag": ""
+    },
+    {
+     "label": "Gold",
+     "title": "Backdrop, props & boomerangs",
+     "price": "$800",
+     "per": "",
+     "meta": "Saturday: 3 hr minimum · Sun–Fri: 2 hr minimum",
+     "items": [
+      "Photo booth",
+      "Set up & tear down",
+      "Backdrop & props",
+      "Custom Tap to Start screen",
+      "Custom photo template",
+      "Additional lighting",
+      "Digital photos & boomerangs",
+      "Choose 1–2 photo filters",
+      "Photos sent by email & text"
+     ],
+     "tag": "Most popular"
+    },
+    {
+     "label": "Platinum",
+     "title": "Everything, every format",
+     "price": "$1,100",
+     "per": "",
+     "meta": "Saturday: 3 hr minimum · Sun–Fri: 2 hr minimum",
+     "items": [
+      "Photo booth",
+      "Set up & tear down",
+      "Backdrop & props",
+      "Custom Tap to Start screen",
+      "Custom photo template",
+      "Additional lighting",
+      "Photos, videos, GIFs & boomerangs",
+      "Pose tips & face effects",
+      "Photos sent by email & text"
+     ],
+     "tag": ""
+    }
+   ]
+  },
+  {
+   "id": "guestbook",
+   "show": true,
+   "name": "Audio guestbook",
+   "tabName": "Audio guestbook",
+   "title": "Audio guestbook",
+   "from": "Pricing on request",
+   "image": "/img/photos/guestbook.webp",
+   "imageAlt": "White vintage phone audio guestbook with flowers",
+   "art": "/img/art/margarita.webp",
+   "description": "A unique way to capture heartfelt messages and voices you’ll cherish forever.",
+   "terms": "Pricing on request. Pairs beautifully with any bar or photo booth package.",
+   "note": "",
+   "specs": [],
+   "packages": []
+  }
+ ],
+ "gallery": [
+  {
+   "src": "/img/photos/trailer.webp",
+   "caption": "The vintage horse trailer bar dressed in white flowers",
+   "cats": "trailer wedding"
+  },
+  {
+   "src": "/img/photos/g01.webp",
+   "caption": "Guests at the trailer bar among the pines",
+   "cats": "trailer"
+  },
+  {
+   "src": "/img/photos/g02.webp",
+   "caption": "Couple at their wedding with the trailer bar behind them",
+   "cats": "trailer wedding"
+  },
+  {
+   "src": "/img/photos/g06.webp",
+   "caption": "Pink and yellow signature cocktails with lemon garnish",
+   "cats": "cocktails"
+  },
+  {
+   "src": "/img/photos/g03.webp",
+   "caption": "Couple with drinks at the white portable bar",
+   "cats": "portable wedding"
+  },
+  {
+   "src": "/img/photos/g10.webp",
+   "caption": "Photo booth picture of a couple in novelty glasses",
+   "cats": "booth"
+  },
+  {
+   "src": "/img/photos/g05.webp",
+   "caption": "Trailer bar serving cold beer at golden hour",
+   "cats": "trailer"
+  },
+  {
+   "src": "/img/photos/g04.webp",
+   "caption": "Fresh signature cocktails and the drink menu",
+   "cats": "cocktails"
+  },
+  {
+   "src": "/img/photos/booth.webp",
+   "caption": "Photo booth with a boho pampas backdrop",
+   "cats": "booth"
+  },
+  {
+   "src": "/img/photos/g07.webp",
+   "caption": "Newlyweds inside the trailer bar with a Mr & Mrs sign",
+   "cats": "trailer wedding"
+  },
+  {
+   "src": "/img/photos/g08.webp",
+   "caption": "Bartender behind the white portable bar",
+   "cats": "portable"
+  },
+  {
+   "src": "/img/photos/g09.webp",
+   "caption": "Red signature cocktails lined up on the bar",
+   "cats": "cocktails"
+  },
+  {
+   "src": "/img/photos/standalone.webp",
+   "caption": "White portable bar with flowers and candles",
+   "cats": "portable wedding"
+  },
+  {
+   "src": "/img/photos/g11.webp",
+   "caption": "Trailer bar at a forest wedding venue",
+   "cats": "trailer wedding"
+  },
+  {
+   "src": "/img/photos/g14.webp",
+   "caption": "Couple posing with props at the photo booth",
+   "cats": "booth"
+  },
+  {
+   "src": "/img/photos/g12.webp",
+   "caption": "Portable bar with flowers and a lantern",
+   "cats": "portable"
+  },
+  {
+   "src": "/img/photos/g13.webp",
+   "caption": "Floral welcome sign by the trailer bar",
+   "cats": "trailer wedding"
+  },
+  {
+   "src": "/img/photos/guestbook.webp",
+   "caption": "Audio guestbook phone surrounded by flowers",
+   "cats": "wedding"
+  },
+  {
+   "src": "/img/photos/g15.webp",
+   "caption": "Guests ordering drinks at the trailer bar",
+   "cats": "trailer"
+  },
+  {
+   "src": "/img/photos/g16.webp",
+   "caption": "Photo booth prints from a holiday company party",
+   "cats": "booth"
+  }
+ ],
+ "reviews": [
+  {
+   "name": "Kacie Maggard",
+   "avatar": "/img/avatars/kacie-maggard.webp",
+   "kind": "Wedding",
+   "date": "October 14, 2025",
+   "text": "I highly recommend Tip & Sip Mobile Bar Co! We booked them for our wedding over a year in advance and they were in great contact throughout that time. Emails were responded to usually within an hour or two. Not only were the cocktails delicious, they were creative and beautifully garnished. Trina could not have been easier to work with. She offered wonderful ideas and suggestions, and even brought us some fun decorations. She also offered suggested local vendors upon request and that is how we found our amazing baker. The process couldn’t have gone smoother. You will not be disappointed! Thank you Tip and Sip!",
+   "show": true
+  },
+  {
+   "name": "Maureen Lynch",
+   "avatar": "/img/avatars/maureen-lynch.webp",
+   "kind": "Wedding · Leavenworth",
+   "date": "October 3, 2025",
+   "text": "Tip and Sip Mobile Bar was such a fun part of our wedding at Tierra Retreat Center in Leavenworth! Trina was a joy to work with throughout the planning process. She was flexible, organized, creative, and a clear communicator. The bar was adorable and the drinks were beautiful and tasty! Thank you, Trina!",
+   "show": true
+  },
+  {
+   "name": "Sam Smith",
+   "avatar": "/img/avatars/sam-smith.webp",
+   "kind": "Company gathering",
+   "date": "February 21, 2025",
+   "text": "We worked with Tip and Sip for a company gathering and they were amazing! Our event ran later than originally booked and Trina and her team were very accommodating making sure all needs were met.",
+   "show": true
+  },
+  {
+   "name": "SR Wilson",
+   "avatar": "/img/avatars/sr-wilson.webp",
+   "kind": "Holiday party + photo booth",
+   "date": "December 10, 2024",
+   "text": "We had the pleasure of having Trina and her team join us for our Holiday party this past weekend and they did AMAZING!! Not only did they have steady communication and made sure all our standards were met prior to the party, but they also showed up extra early to make sure they were well prepared for all our employees! We even added her photo booth option and that was an absolute hit!! I heard nothing but positive words about this crew all night and I cannot wait to use them in the future both for personal and professional events! Thanks guys!!",
+   "show": true
+  },
+  {
+   "name": "Rebecca Slaughter",
+   "avatar": "/img/avatars/rebecca-slaughter.webp",
+   "kind": "Wedding",
+   "date": "October 14, 2024",
+   "text": "We used Tip and Sip for our wedding and they were incredible! All of our guests kept talking about how wonderful the cocktails were! Highly recommend!",
+   "show": true
+  },
+  {
+   "name": "Lauren Ryan",
+   "avatar": "/img/avatars/lauren-ryan.webp",
+   "kind": "Wedding",
+   "date": "July 21, 2024",
+   "text": "Trina and her team were so great! They bartended our wedding, made DELICIOUS cocktails, and were easy to coordinate with in the lead-up to the big day. Tip and Sip went above and beyond, engaging with guests, great attitude, and willing to adjust as things changed. They also beautifully decorated the bar cart to match our wedding colors too!",
+   "show": true
+  },
+  {
+   "name": "Madison Gonzalez",
+   "avatar": "",
+   "kind": "Wedding",
+   "date": "June 6, 2024",
+   "text": "I had Tip & Sip at my wedding and I wouldn’t have wanted anyone else to bartend for our special day! Trina and team are so easy to work with, and are knowledgeable and flexible! I would re-hire this vendor any day!",
+   "show": true
+  },
+  {
+   "name": "Christi Bofto",
+   "avatar": "/img/avatars/christi-bofto.webp",
+   "kind": "Birthday party",
+   "date": "March 25, 2024",
+   "text": "We used Tip & Sip as our indoor bartenders for a birthday party. They were set up and ready to go by party time, had more than enough supplies, kept the crowd happy and were a joy to work with. I highly recommend and will be using them again myself.",
+   "show": true
+  },
+  {
+   "name": "Maribeth Brisky",
+   "avatar": "/img/avatars/maribeth-brisky.webp",
+   "kind": "Wedding",
+   "date": "October 6, 2023",
+   "text": "Tip & Sip Mobile Bar Co. were incredibly professional, knowledgeable and kind. I honestly couldn’t have imagined my wedding without them. I’ve followed their business since the beginning and was ecstatic that they were available for our wedding date! All of my guests were very impressed and well hydrated. I appreciate their communication and creativity. I absolutely recommend Tip & Sip to anyone who wants a memorable experience at their event.",
+   "show": true
+  },
+  {
+   "name": "Mckaila Leytze",
+   "avatar": "/img/avatars/mckaila-leytze.webp",
+   "kind": "Wedding",
+   "date": "June 19, 2023",
+   "text": "Tip and Sip was so fun to work with! Their energy and atmosphere really lit up our wedding. Trina and family were so nice and even took pictures for us throughout the night! Highly recommend this small but mighty bar cart.",
+   "show": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Do you provide the alcohol?",
+   "a": "**No.** Washington State liquor laws don’t allow us to provide alcohol. We’re a **dry hire** bartending service, so alcohol is provided by the host or a third party.\n\nAfter learning about your event and tastes, we put together menu ideas and signature cocktails, then give you a supply list with quantity recommendations."
+  },
+  {
+   "q": "Who provides the bartenders?",
+   "a": "We do. Every bar package includes **two smiling bartenders** to keep lines short and drinks in hands. All of our bartenders are MAST12 certified."
+  },
+  {
+   "q": "Do you travel?",
+   "a": "**Yes.** We’re based in East Wenatchee and travel up to 3 hours from home. Travel within 30 miles is included; beyond 30 miles there’s an additional $1 per mile, round trip."
+  },
+  {
+   "q": "When should I book, and what’s the process?",
+   "a": "**Now.** It’s never too early. Pick a package, sign a contract and pay a 50% non-refundable deposit to secure your date. The remaining balance is due 30 days before your event."
+  },
+  {
+   "q": "What do you need at the venue?",
+   "a": "Please check your venue’s policy on mobile bars. For the trailer, there must be room for a truck and trailer to pull in, turn around, load and unload. It’s the client’s responsibility to confirm space and venue approval.\n\nWe also need a **level surface** within **75 ft of an electrical outlet**. No power? We can provide a generator for an additional cost."
+  },
+  {
+   "q": "What is your cancellation and weather policy?",
+   "a": "- **60+ days before:** Tip & Sip retains 25% of the estimated total.\n- **30 days before:** 50% refund (the retainer is non-refundable).\n- **Postponement:** services can be rescheduled, pending availability.\n- **Weather:** we can’t accept weather cancellations, but we’ll work with you on alternative setup options."
+  },
+  {
+   "q": "Are you insured?",
+   "a": "**Absolutely.** We carry general liability and liquor liability insurance to protect our hosts, their guests and ourselves."
+  },
+  {
+   "q": "Do you remove trash after the event?",
+   "a": "Unfortunately, no. Space in our mobile bar is very limited, so the client is responsible for event trash disposal."
+  },
+  {
+   "q": "What is your policy on shots, IDs and safety?",
+   "a": "- **No shots.** We keep open bars safe with strict limits on shots.\n- **IDs are checked.** We never serve minors or anyone visibly intoxicated.\n- **No outside alcohol.** Drinks are served at the bar only, and we reserve the right to close the bar if needed."
+  },
+  {
+   "q": "How does the photo booth work?",
+   "a": "Guests tap to start, pose, and receive their photos instantly by text or email, ready to share on social media. The host gets a link to the full gallery after the event. We have one booth, so reserve early. Add it to any bar package and save $10."
+  }
+ ],
+ "team": [],
+ "pages": [],
+ "posts": [],
+ "booked": [],
+ "notify": {
+  "enabled": true,
+  "emails": "Tipandsipbarservices@outlook.com"
+ }
+}

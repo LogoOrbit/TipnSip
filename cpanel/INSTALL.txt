@@ -1,0 +1,70 @@
+TIP & SIP WEBSITE + CRM: HOW TO INSTALL ON CPANEL (Namecheap or any cPanel host)
+================================================================================
+
+What you need: cPanel hosting with PHP 8.1 or newer (Namecheap shared hosting is fine).
+No database setup is needed. Everything is stored in one private file.
+
+
+STEP 1: Upload
+--------------
+1. Log in to cPanel and open File Manager.
+2. Open the folder "public_html" (for an extra domain, open that domain's folder).
+3. Click Upload and upload the zip file.
+4. Back in File Manager, right-click the zip and choose Extract. Extract it into public_html.
+   You should now see index.php, styles.css, the admin folder, and so on, directly inside public_html.
+   (Tip: in File Manager > Settings, tick "Show Hidden Files" so you can see the .htaccess files too.
+   They must be there; they protect the private folders.)
+
+
+STEP 2: Check the PHP version
+-----------------------------
+In cPanel, open "Select PHP Version" (or "MultiPHP Manager") and choose PHP 8.1, 8.2 or 8.3.
+Make sure the "pdo_sqlite" extension is ticked (it usually is by default).
+
+
+STEP 3: Open the website and the CRM
+------------------------------------
+Website:  https://YOURDOMAIN.com
+CRM:      https://YOURDOMAIN.com/admin
+
+Sign in with:
+  Email:    Tipandsipbarservices@outlook.com
+  Password: (sent to you separately)
+
+Change the password straight away: CRM > Account & history > Change password.
+
+
+OPTIONAL: Put the CRM at crm.YOURDOMAIN.com
+-------------------------------------------
+1. cPanel > Domains (or Subdomains) > create "crm.YOURDOMAIN.com".
+2. Set its folder (document root) to:  public_html/admin
+3. Open the file  public_html/app/config.php  in File Manager (right-click > Edit) and set:
+       "site_url" => "https://YOURDOMAIN.com",
+   (your main website address, no slash at the end). Save.
+4. Visit https://crm.YOURDOMAIN.com
+
+
+EMAIL NOTIFICATIONS
+-------------------
+New quote requests are emailed using your hosting's built-in mail.
+In the CRM, open Email notifications and press "Send a test email".
+If it lands in spam, mark it "Not spam". For best delivery, set "mail_from" in app/config.php
+to an address on your own domain (for example no-reply@YOURDOMAIN.com).
+Every request is also saved in the CRM under Quote requests, so nothing is lost.
+
+
+BACKUPS AND MOVING TO ANOTHER HOST
+----------------------------------
+All edits and quote requests live in:   public_html/data/site.db
+Uploaded photos live in:                 public_html/uploads/
+To move the website to a new hosting account, copy the whole public_html folder across. That's it.
+The CRM also keeps the last 40 saved versions (Account & history > Restore).
+
+
+IF SOMETHING LOOKS WRONG
+------------------------
+- Blank page or "500 error": set PHP to 8.1+ (Step 2).
+- Pages other than the home page show "Not Found": the .htaccess file is missing. Re-extract the zip
+  with "Show Hidden Files" on.
+- Forgot the password: your developer creates a new password hash and pastes it into
+  "admin_password_hash" in app/config.php. That always resets the CRM password.
