@@ -587,6 +587,8 @@
         if (nw.value !== nw2.value) return toast('The new passwords don’t match.', true);
         const j = await api('password', { current: cur.value, new: nw.value }); if (j.ok) { cur.value = nw.value = nw2.value = ''; toast('Password changed'); }
       } }, 'Change password'))));
+    v.append(card('Download your website', 'One zip with your complete website: all pages, your content and settings, every photo and every quote request. Keep it as a backup, or use it to move your site to any hosting you choose.',
+      h('div', { class: 'row' }, h('a', { class: 'btn primary', href: 'api.php?a=backup' }, 'Download full backup'), h('a', { class: 'btn', href: 'api.php?a=leads_csv' }, 'Quote requests only (Excel)'))));
     const hist = h('div', { class: 'items' }, h('p', { class: 'desc' }, 'Loading…'));
     v.append(card('Version history', 'Every save keeps the previous version. Restore one if something goes wrong.', hist));
     api('revisions').then(j => {

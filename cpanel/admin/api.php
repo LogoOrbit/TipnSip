@@ -115,6 +115,44 @@ switch ($a) {
         kv_set('admin_hash_base', (string)cfg('admin_password_hash'));
         json_out(['ok' => true]);
 
+    case 'backup':
+        // One zip with the complete website: code, content database and uploaded photos.
+        @set_time_limit(300);
+        $c = content();
+        $stamp = date('Y-m-d');
+        if (!class_exists('ZipArchive')) {
+            header('Content-Type: application/json; charset=utf-8');
+            header('Content-Disposition: attachment; filename="tipandsip-content-' . $stamp . '.json"');
+            $leads = db()->query('SELECT * FROM leads ORDER BY id DESC')->fetchAll();
+            echo json_encode(['content' => $c, 'leads' => $leads], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            exit;
+        }
+        db()->exec('PRAGMA wal_checkpoint(TRUNCATE)');
+        $tmp = tempnam(sys_get_temp_dir(), 'tsb');
+        $zip = new ZipArchive();
+        if ($zip->open($tmp, ZipArchive::OVERWRITE) !== true) json_out(['ok' => false, 'error' => 'Could not create the backup file.'], 500);
+        $root = realpath(TS_ROOT);
+        $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::LEAVES_ONLY);
+        foreach ($it as $file) {
+            $path = $file->getPathname();
+            $rel = ltrim(str_replace('\\', '/', substr($path, strlen($root))), '/');
+            if ($rel === 'app/config.php' || preg_match('~(^|/)(cgi-bin|\.well-known)/|\.zip$|-(wal|shm)$~', $rel)) continue;
+            $zip->addFile($path, 'tipandsip-website/' . $rel);
+        }
+        $zip->addFromString('tipandsip-website/content-backup.json', json_encode($c, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+        $zip->addFromString('tipandsip-website/README-BACKUP.txt', "Complete backup of the Tip & Sip website, made $stamp.\n\n"
+            . "- Everything you edit in the CRM (text, prices, pages, posts, settings) and every quote request is in data/site.db\n"
+            . "- Uploaded photos are in uploads/\n- content-backup.json is a readable copy of the website content\n\n"
+            . "To put this website on any cPanel hosting: upload the contents of this folder into public_html, set PHP 8.1+,\n"
+            . "then copy app/config.sample.php to app/config.php and add a password hash (see INSTALL.txt).\n");
+        $zip->close();
+        header('Content-Type: application/zip');
+        header('Content-Disposition: attachment; filename="tipandsip-full-backup-' . $stamp . '.zip"');
+        header('Content-Length: ' . filesize($tmp));
+        readfile($tmp);
+        @unlink($tmp);
+        exit;
+
     case 'revisions':
         json_out(['ok' => true, 'revisions' => db()->query('SELECT id, created_at, note FROM revisions ORDER BY id DESC LIMIT 40')->fetchAll()]);
 
